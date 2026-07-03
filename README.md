@@ -5,7 +5,7 @@ OpenCode plugin that suggests follow-up messages after the agent responds, appen
 ## Structure
 
 - `opencode_plugin/` — OpenCode plugin (hooks `experimental.text.complete`)
-- `suggestion_server/` — (planned) backend for generating suggestions
+- `suggestion_server/` — FastAPI backend that generates suggestions (Python, port 4444)
 
 ## Install
 
@@ -25,4 +25,13 @@ Add the dependency to `~/.config/opencode/package.json` for type resolution:
 }
 ```
 
-Restart opencode to load the plugin.
+## Run
+
+```bash
+# Terminal 1: start the suggestion server
+cd suggestion_server && uv run uvicorn main:app --port 4444
+
+# Terminal 2: restart opencode (plugin picks up changes on restart)
+```
+
+The plugin will POST to `localhost:4444/suggest` after each agent response and append the returned suggestion to the TUI prompt.
