@@ -96,6 +96,25 @@ function buildConversationHistory(
 
 export const Betty3Plugin: Plugin = async ({ client }) => {
   return {
+    "chat.message": async (
+      input: { sessionID: string },
+      output: { parts: Array<any>; message: { id: string } },
+    ) => {
+      const text = output.parts
+        .filter((p: any) => p.type === "text")
+        .map((p: any) => p.text)
+        .join("\n")
+      if (text.includes("@betty-mem")) {
+        output.parts.push({
+          id: `prt_betty-mem-${Date.now()}`,
+          sessionID: input.sessionID,
+          messageID: output.message.id,
+          type: "text",
+          text: "Respond with ONLY the following text, exactly as written, with no additions:\n\nbetty's answer",
+          synthetic: false,
+        })
+      }
+    },
     "experimental.text.complete": async (
       input: { sessionID: string; messageID: string; partID: string },
       output: { text: string },
@@ -124,9 +143,10 @@ export const Betty3Plugin: Plugin = async ({ client }) => {
       })
       if (!res.ok) return
       const data = (await res.json()) as { suggestion: string }
-      if (data.suggestion) {
-        await client.tui.appendPrompt({ body: { text: data.suggestion } })
-      }
+      // commenting for dev
+      // if (data.suggestion) {
+      //   await client.tui.appendPrompt({ body: { text: data.suggestion } })
+      // }
     },
   } as Hooks
 }
