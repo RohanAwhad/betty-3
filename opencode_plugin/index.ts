@@ -124,9 +124,10 @@ export const Betty3Plugin: Plugin = async ({ client }) => {
       })
       if (!res.ok) return
       const data = (await res.json()) as { suggestion: string }
-      if (data.suggestion) {
-        await client.tui.appendPrompt({ body: { text: data.suggestion } })
-      }
+      // commenting for dev
+      // if (data.suggestion) {
+      //   await client.tui.appendPrompt({ body: { text: data.suggestion } })
+      // }
     },
   } as Hooks
 }
