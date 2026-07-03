@@ -1,0 +1,11 @@
+{
+  "name": "betty-3",
+  "version": "0.0.1",
+  "description": "Betty-3 opencode plugin - suggests follow-up messages",
+  "type": "module",
+  "main": "index.ts",
+  "files": ["index.ts"],
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=0.13.7"
+  }
+}
